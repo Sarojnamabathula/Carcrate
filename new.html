@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CarCrate – Buy & Sell Brand Cars</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styl.css" />
+</head>
+<body>
+
+<header>
+  <h1>CarCrate</h1>
+  <nav>
+    <a href="#">Home</a>
+    <a href="buy.html">Buy</a>
+    <a href="sell.html">Sell</a>
+
+    <div class="dropdown">
+      <button class="dropbtn">Brands</button>
+      <div class="dropdown-content">
+        <a href="#" class="brand-link" data-brand="All">All Brands</a>
+        <a href="#" class="brand-link" data-brand="Toyota">Toyota</a>
+        <a href="#" class="brand-link" data-brand="Maruti Suzuki">Maruti Suzuki</a>
+        <a href="#" class="brand-link" data-brand="Hyundai">Hyundai</a>
+        <a href="#" class="brand-link" data-brand="Tata Motors">Tata Motors</a>
+        <a href="#" class="brand-link" data-brand="Honda">Honda</a>
+        <a href="#" class="brand-link" data-brand="Kia">Kia</a>
+        <a href="#" class="brand-link" data-brand="Mahindra">Mahindra</a>
+        <a href="#" class="brand-link" data-brand="MG">MG</a>
+        <a href="#" class="brand-link" data-brand="Renault">Renault</a>
+        <a href="#" class="brand-link" data-brand="Land Rover">Land Rover</a>
+        <a href="#" class="brand-link" data-brand="BMW">BMW</a>
+        <a href="#" class="brand-link" data-brand="Mercedes">Mercedes</a>
+        <a href="#" class="brand-link" data-brand="Volvo">Volvo</a>
+        <a href="#" class="brand-link" data-brand="Jaguar">Jaguar</a>
+        <a href="#" class="brand-link" data-brand="Nissan">Nissan</a>
+      </div>
+    </div>
+
+    <a href="dash.html">Dashboard</a>
+    <a href="login.html">Login</a>
+    <a href="signup.html">Sign up</a>
+  </nav>
+</header>
+
+
+<section class="hero" id="heroSection">
+  <div class="hero-content">
+    <h2>Buy & Sell Brand Cars Seamlessly</h2>
+    <p>Your trusted platform for exploring fully functional car brands.</p>
+    <button onclick="location.href='#buy'">Browse Cars</button>
+    <button onclick="location.href='#sell'">Sell Your Car</button>
+  </div>
+</section>
+
+
+
+
+<div class="search-bar">
+  <label for="brandDropdown">Search by brand or model:</label>
+  <select id="brandDropdown" name="brand">
+    <option value="all">All</option>
+    <option value="Toyota">Toyota</option>
+    <option value="Maruti Suzuki">Maruti Suzuki</option>
+    <option value="Hyundai">Hyundai</option>
+    <option value="Tata Motors">Tata Motors</option>
+    <option value="Kia">Kia</option>
+    <option value="Mahindra">Mahindra</option>
+    <option value="Honda">Honda</option>
+    <option value="MG">MG</option>
+    <option value="Renault">Renault</option>
+    <option value="Land Rover">Land Rover</option>
+    <option value="BMW">BMW</option>
+    <option value="Mercedes">Mercedes</option>
+    <option value="Volvo">Volvo</option>
+    <option value="Jaguar">Jaguar</option>
+    <option value="Nissan">Nissan</option>
+  </select>
+  <button onclick="searchCar()">Search</button>
+  <button id="resetBtn" type="button">Reset</button>
+  <p id="noResults" style="display:none; color: red;">No cars match your selection.</p>
+</div>
+ 
+<section id="buy" class="car-listings">
+  <h2>Top rated Cars</h2>
+
+    <div class="car-card" data-brand="Toyota">
+    <a href="buy.html">
+      <img src="Toyota/innova-crysta.webp" alt="Innova Crysta">
+      <h3>Innova Crysta</h3>
+      <h4>From INR 6,90,000<sup>*</sup></h4>
+    </a>
+  </div>
+
+  <div class="car-card" data-brand="Toyota">
+    <a href="#">
+      <img src="Toyota/glanza.jpg" alt="Toyota Glanza">
+      <h3>Toyota Glanza</h3>
+      <h4>From INR 6,90,000<sup>*</sup></h4>
+    </a>
+  </div>
+
+  <div class="car-card" data-brand="Maruti Suzuki">
+    <a href="#">
+      <img src="Suzuki/baleno.jpg" alt="Maruti Baleno">
+      <h3>Maruti Baleno</h3>
+      <h4>From INR 7,50,000<sup>*</sup></h4>
+    </a>
+  </div>
+
+  <div class="car-card" data-brand="Hyundai">
+    <a href="#">
+      <img src="Hyundai/creta.jpg" alt="Hyundai Creta">
+      <h3>Hyundai Creta</h3>
+      <h4>From INR 10,00,000<sup>*</sup></h4>
+    </a>
+  </div>
+</section>
+
+<section id="sell" class="sell-section">
+  <h2>Sell Your Car</h2>
+  <p>List your car in minutes and reach thousands of potential buyers.</p>
+  <button onclick="location.href='sell.html'">Start Selling</button>
+</section>
+
+<section id="brands" class="features">
+  <div class="feature-card">
+    <h3>Top Brands</h3>
+    <p>Maruti Suzuki, Hyundai, Tata, Toyota, Honda, Mahindra and more.</p>
+  </div>
+  <div class="feature-card">
+    <h3>Verified Listings</h3>
+    <p>All vehicles are verified by our quality team for your safety and assurance.</p>
+  </div>
+  <div class="feature-card">
+    <h3>Dealer Dashboard</h3>
+    <p>Post listings, track interest, and manage offers in one place.</p>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 CarCrate. All rights reserved.</p>
+</footer>
+
+<script>
+  const dropdown = document.getElementById("brandDropdown");
+  const cards = document.querySelectorAll(".car-card");
+  const noResultMsg = document.getElementById("noResults");
+  const resetBtn = document.getElementById("resetBtn");
+
+   document.querySelectorAll('.brand-link').forEach(link => {
+    link.addEventListener('click', function (e) {
+      e.preventDefault();
+
+      const selectedBrand = this.getAttribute('data-brand');
+      const cards = document.querySelectorAll('.car-card');
+
+      cards.forEach(card => {
+        const brand = card.getAttribute('data-brand');
+
+        if (selectedBrand === "All" || brand === selectedBrand) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+  });
+
+  function filterCars() {
+    const selectedBrand = dropdown.value.toLowerCase();
+    let found = false;
+
+    cards.forEach(card => {
+      const brand = card.getAttribute("data-brand").toLowerCase();
+      if (selectedBrand === "all" || brand === selectedBrand) {
+        card.style.display = "block";
+        card.classList.remove("fade-out");
+        card.classList.add("fade-in");
+        found = true;
+      } else {
+        card.classList.remove("fade-in");
+        card.classList.add("fade-out");
+        setTimeout(() => {
+          card.style.display = "none";
+        }, 300);
+      }
+    });
+
+    noResultMsg.style.display = found ? "none" : "block";
+  }
+
+  dropdown.addEventListener("change", filterCars);
+
+  resetBtn.addEventListener("click", () => {
+    dropdown.value = "all";
+    cards.forEach(card => {
+      card.style.display = "block";
+      card.classList.remove("fade-out");
+      card.classList.add("fade-in");
+    });
+    noResultMsg.style.display = "none";
+  });
+
+  function searchCar() {
+    const brand = dropdown.value;
+    alert("You searched for: " + brand);
+  }
+  const hero = document.getElementById("heroSection");
+  const images = [
+    "Toyota/Hilux.webp",
+    "Suzuki/baleno.jpg",
+    "Toyota/uc-taisor.jpg",
+    "Hyundai/verna.jpg",
+    "Toyota/land-cruiser.jpg",
+    "suzuki/fronx.jpg",
+    "Toyota/fortuner.avif"
+  ];
+
+  let current = 0;
+
+  function changeHeroBackground() {
+    hero.style.backgroundImage = `url('${images[current]}')`;
+    current = (current + 1) % images.length;
+  }
+
+  changeHeroBackground(); // initial image
+  setInterval(changeHeroBackground, 3500);
+
+
+</script>
+
+</body>
+</html>

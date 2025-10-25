@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard - My Cars</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+  <h1>🚗 My Car Dashboard</h1>
+
+  <div class="container">
+    <!-- Add Car Form -->
+    <form id="addCarForm">
+      <h2>Add a New Car</h2>
+      <input type="text" name="brand" placeholder="Brand" required>
+      <input type="text" name="name" placeholder="Car Name" required>
+      <input type="number" name="price" placeholder="Price" required>
+      <input type="text" name="image" placeholder="Image URL (optional)">
+      <button type="submit">Add Car</button>
+    </form>
+
+    <!-- My Cars List -->
+    <div class="cars">
+      <h2>My Cars</h2>
+      <div id="carsList"></div>
+    </div>
+  </div>
+
+  <!-- Update Modal -->
+  <div class="modal" id="updateModal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h2>Update Car</h2>
+      <form id="updateCarForm">
+        <input type="hidden" name="id">
+        <input type="text" name="brand" placeholder="Brand" required>
+        <input type="text" name="name" placeholder="Car Name" required>
+        <input type="number" name="price" placeholder="Price" required>
+        <input type="text" name="image" placeholder="Image URL">
+        <button type="submit">Update</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const token = localStorage.getItem("token"); // JWT from login
+    const carsList = document.getElementById("carsList");
+    const updateModal = document.getElementById("updateModal");
+    const updateForm = document.getElementById("updateCarForm");
+
+    // Load my cars
+    async function loadMyCars() {
+      const res = await fetch("http://localhost:5000/api/cars/mycars", {
+        headers: { "Authorization": `Bearer ${token}` }
+      });
+      const cars = await res.json();
+
+      carsList.innerHTML = "";
+      cars.forEach(car => {
+        const div = document.createElement("div");
+        div.className = "car";
+        div.innerHTML = `
+          <h3>${car.brand} - ${car.name}</h3>
+          <p>Price: $${car.price}</p>
+          <img src="${car.image || "no-image.jpg"}" alt="Car Image">
+          <div class="actions">
+            <button onclick="openModal('${car._id}', '${car.brand}', '${car.name}', '${car.price}', '${car.image || ""}')">Update</button>
+            <button onclick="deleteCar('${car._id}')">Delete</button>
+          </div>
+        `;
+        carsList.appendChild(div);
+      });
+    }
+
+    // Add new car
+    document.getElementById("addCarForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const formData = new FormData(e.target);
+      const data = Object.fromEntries(formData.entries());
+
+      const res = await fetch("http://localhost:5000/api/cars", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${token}`
+        },
+        body: JSON.stringify(data)
+      });
+
+      if (res.ok) {
+        alert("Car added successfully!");
+        e.target.reset();
+        loadMyCars();
+      } else {
+        const err = await res.json();
+        alert("Error: " + err.error);
+      }
+    });
+
+    // Delete car
+    async function deleteCar(id) {
+      if (!confirm("Are you sure you want to delete this car?")) return;
+      await fetch(`http://localhost:5000/api/cars/${id}`, {
+        method: "DELETE",
+        headers: { "Authorization": `Bearer ${token}` }
+      });
+      loadMyCars();
+    }
+
+    // Open modal
+    function openModal(id, brand, name, price, image) {
+      updateForm.id.value = id;
+      updateForm.brand.value = brand;
+      updateForm.name.value = name;
+      updateForm.price.value = price;
+      updateForm.image.value = image;
+      updateModal.style.display = "flex";
+    }
+
+    // Close modal
+    function closeModal() {
+      updateModal.style.display = "none";
+    }
+
+    // Submit update form
+    updateForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const formData = new FormData(updateForm);
+      const data = Object.fromEntries(formData.entries());
+      const id = data.id;
+
+      await fetch(`http://localhost:5000/api/cars/${id}`, {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${token}`
+        },
+        body: JSON.stringify({
+          brand: data.brand,
+          name: data.name,
+          price: data.price,
+          image: data.image
+        })
+      });
+
+      closeModal();
+      loadMyCars();
+    });
+
+    // Initial load
+    loadMyCars();
+  </script>
+</body>
+</html>

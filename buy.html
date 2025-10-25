@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buy Cars – CarCrate</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="buy.css" />
+</head>
+<body>
+<header>
+  <h1>CarCrate</h1>
+</header>
+<section class="hero">
+  <h2>Explore Cars by Brand, Model & Price</h2>
+</section>
+<div class="filter-bar">
+  <select id="brandFilter">
+    <option value="all">All Brands</option>
+    <option value="Toyota">Toyota</option>
+    <option value="Hyundai">Hyundai</option>
+    <option value="Maruti Suzuki">Maruti Suzuki</option>
+    <option value="Tata Motors">Tata Motors</option>
+    <option value="Kia">Kia</option>
+    <option value="Mahindra">Mahindra</option>
+    <option value="Honda">Honda</option>
+    <option value="MG">MG</option>
+    <option value="Renault">Renault</option>
+    <option value="Land Rover">Land Rover</option>
+    <option value="BMW">BMW</option>
+    <option value="Mercedes">Mercedes</option>
+    <option value="Volvo">Volvo</option>
+    <option value="Jaguar">Jaguar</option>
+    <option value="Nissan">Nissan</option>
+  </select>
+  <input type="text" id="modelSearch" placeholder="Search model...">
+  <input type="number" id="minPrice" placeholder="Min Price">
+  <input type="number" id="maxPrice" placeholder="Max Price">
+  <select id="sortBy">
+    <option value="default">Sort By</option>
+    <option value="low">Price: Low to High</option>
+    <option value="high">Price: High to Low</option>
+  </select>
+  <button onclick="resetFilters()">Reset</button>
+</div>
+<p id="noResults">No matching cars found.</p>
+<section class="car-listings" id="carGrid"></section>
+<button id="loadMore">Load More</button>
+
+<div class="modal" id="carModal">
+  <div class="modal-content" id="modalContent"></div>
+</div>
+
+<footer>
+  <p>© 2025 CarCrate. All rights reserved.</p>
+</footer>
+
+<script>
+let cars = JSON.parse(localStorage.getItem("carListings")) || [
+  { brand: "Toyota", model: "Innova Crysta", price: 800000, img: "Toyota/innova-crysta.webp" },
+  { brand: "Toyota", model: "Fortuner", price: 950000, img: "Toyota/fortuner.avif" },
+  { brand: "Toyota", model: "Hilux", price: 1800000, img: "Toyota/Hilux.webp" },
+  { brand: "Toyota", model: "Innova Crysta", price: 600000, img: "Toyota/innova-crysta.webp" },
+  { brand: "Toyota", model: "Land Cruiser", price: 750000, img: "Toyota/land-cruiser.jpg" },
+  { brand: "Toyota", model: "Urban Cruiser-Taisor", price: 900000, img: "Toyota/uc-taisor.jpg" },
+  { brand: "Toyota", model: "Urban Cruiser-Hyryder", price: 950000, img: "Toyota/urbancruiser-hyryder.avif" },
+  { brand: "Toyota", model: "Vellfire", price: 1200000, img: "Toyota/vellfire.avif" },
+  { brand: "Toyota", model: "Glanza", price: 640000, img: "Toyota/glanza.jpg" },
+  { brand: "Hyundai", model: "Creta", price: 750000, img: "Hyundai/creta.jpg" },
+  { brand: "Hyundai", model: "Alcazar", price: 800000, img: "Hyundai/alcazar.jpg" },
+  { brand: "Hyundai", model: "Aura", price: 550000, img: "Hyundai/aura.avif" },
+  { brand: "Hyundai", model: "I10", price: 600000, img: "Hyundai/i10.jpg" },
+  { brand: "Hyundai", model: "I20", price: 650000, img: "Hyundai/i20.jpg" },
+  { brand: "Hyundai", model: "Venue", price: 500000, img: "Hyundai/venue.jpg" },
+  { brand: "Maruti Suzuki", model: "Baleno", price: 750000, img: "Suzuki/baleno.jpg" },
+  { brand: "Hyundai", model: "Verna", price: 640000, img: "Hyundai/verna.jpg" },
+];
+
+let perPage = 9;
+let currentIndex = 0;
+const grid = document.getElementById("carGrid");
+const modal = document.getElementById("carModal");
+const modalContent = document.getElementById("modalContent");
+
+function loadCars(reset = false) {
+  if (reset) {
+    grid.innerHTML = "";
+    currentIndex = 0;
+  }
+  let filtered = getFilteredCars();
+  const toShow = filtered.slice(currentIndex, currentIndex + perPage);
+  toShow.forEach(car => grid.appendChild(createCard(car)));
+  currentIndex += perPage;
+  document.getElementById("loadMore").style.display = currentIndex >= filtered.length ? "none" : "block";
+  document.getElementById("noResults").style.display = filtered.length === 0 ? "block" : "none";
+}
+
+function createCard(car) {
+  const div = document.createElement("div");
+  div.className = "car-card";
+  div.innerHTML = `
+    <img src="${car.img}" alt="${car.model}">
+    <h3>${car.model}</h3>
+    <p>${car.brand} – ₹${car.price.toLocaleString()}</p>
+    <button onclick='showDetails(${JSON.stringify(car)})'>Details</button>
+  `;
+  return div;
+}
+
+function getFilteredCars() {
+  const brand = document.getElementById("brandFilter").value.toLowerCase();
+  const model = document.getElementById("modelSearch").value.toLowerCase();
+  const min = parseInt(document.getElementById("minPrice").value) || 0;
+  const max = parseInt(document.getElementById("maxPrice").value) || Infinity;
+  const sort = document.getElementById("sortBy").value;
+
+  let result = cars.filter(car =>
+    (brand === "all" || car.brand.toLowerCase() === brand) &&
+    car.model.toLowerCase().includes(model) &&
+    car.price >= min &&
+    car.price <= max
+  );
+
+  if (sort === "low") result.sort((a, b) => a.price - b.price);
+  else if (sort === "high") result.sort((a, b) => b.price - a.price);
+
+  return result;
+}
+
+function resetFilters() {
+  document.getElementById("brandFilter").value = "all";
+  document.getElementById("modelSearch").value = "";
+  document.getElementById("minPrice").value = "";
+  document.getElementById("maxPrice").value = "";
+  document.getElementById("sortBy").value = "default";
+  loadCars(true);
+}
+
+document.getElementById("brandFilter").addEventListener("change", () => loadCars(true));
+document.getElementById("modelSearch").addEventListener("input", () => loadCars(true));
+document.getElementById("minPrice").addEventListener("input", () => loadCars(true));
+document.getElementById("maxPrice").addEventListener("input", () => loadCars(true));
+document.getElementById("sortBy").addEventListener("change", () => loadCars(true));
+document.getElementById("loadMore").addEventListener("click", () => loadCars());
+
+function showDetails(car) {
+  modalContent.innerHTML = `
+    <h2>${car.model}</h2>
+    <img src="${car.img}" style="width:100%; border-radius:10px; margin:10px 0;">
+    <p><strong>Brand:</strong> ${car.brand}</p>
+    <p><strong>Price:</strong> ₹${car.price.toLocaleString()}</p>
+    <button onclick="modal.style.display='none'">Close</button>
+  `;
+  modal.style.display = "flex";
+}
+
+window.onclick = function(event) {
+  if (event.target == modal) modal.style.display = "none";
+}
+
+window.onload = () => loadCars();
+</script>
+</body>
+</html>

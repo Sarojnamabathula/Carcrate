@@ -1,0 +1,52 @@
+body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: #f8f9fa;
+      padding: 40px;
+      text-align: center;
+    }
+
+    .confirm-box {
+      background: white;
+      padding: 30px;
+      margin: auto;
+      max-width: 600px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      color: #28a745;
+    }
+
+    p {
+      font-size: 18px;
+      margin-top: 20px;
+    }
+
+    .car-info {
+      background-color: #f1f1f1;
+      padding: 15px;
+      border-radius: 6px;
+      margin-top: 20px;
+      text-align: left;
+    }
+
+    .car-info span {
+      display: block;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    a {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 10px 20px;
+      background: #007bff;
+      color: white;
+      border-radius: 6px;
+      text-decoration: none;
+    }
+
+    a:hover {
+      background: #0056b3;
+    }
